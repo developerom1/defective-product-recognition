@@ -55,7 +55,7 @@ def generate_defect_description():
             "describe the visible defects in the defective product in detail."
         )
         response = client.chat.completions.create(
-            model="gpt-3.5-turbo",
+            model="gpt-4o",
             messages=[
                 {"role": "system", "content": "You are a helpful assistant."},
                 {"role": "user", "content": prompt}
@@ -63,7 +63,11 @@ def generate_defect_description():
             max_tokens=150,
             temperature=0.7,
         )
-        description = response.choices[0].message.content.strip()
+        content = response.choices[0].message.content
+        if content:
+            description = content.strip()
+        else:
+            description = "No description generated."
         return description
     except Exception as e:
         return f"Error generating description: {e}"
